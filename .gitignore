@@ -1,0 +1,17 @@
+# Backend
+backend/target/
+backend/src/main/resources/application.properties
+backend/uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
