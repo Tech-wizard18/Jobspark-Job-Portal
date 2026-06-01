@@ -30,8 +30,8 @@ export default function Login() {
   return (
     <div style={styles.page}>
       <div style={styles.card}>
-        <h2 style={styles.title}>Welcome Back 👋</h2>
-        <p style={styles.sub}>Sign in to your JobSpark account</p>
+        <h2 style={styles.title}>Welcome Back</h2>
+        <p style={styles.sub}>Sign in to your Talent Sync account</p>
         <form onSubmit={handleSubmit}>
           <input style={styles.input} type="email" placeholder="Email" required
             value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />

@@ -29,8 +29,8 @@ export default function Register() {
   return (
     <div style={styles.page}>
       <div style={styles.card}>
-        <h2 style={styles.title}>Create Account 🚀</h2>
-        <p style={styles.sub}>Join thousands of professionals on JobSpark</p>
+        <h2 style={styles.title}>Create Account</h2>
+        <p style={styles.sub}>Join thousands of professionals on Talent Sync</p>
         <form onSubmit={handleSubmit}>
           <input style={styles.input} placeholder="Full Name" required
             value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />

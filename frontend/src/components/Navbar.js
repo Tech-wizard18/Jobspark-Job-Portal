@@ -20,7 +20,7 @@ export default function Navbar() {
 
   return (
     <nav style={styles.nav}>
-      <Link to="/" style={styles.brand}>🚀 JobSpark</Link>
+      <Link to="/" style={styles.brand}>Talent Sync</Link>
       <div style={styles.links}>
         <Link to="/jobs" style={styles.link}>Browse Jobs</Link>
         {user ? (
