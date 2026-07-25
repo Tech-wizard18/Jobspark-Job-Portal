@@ -48,6 +48,12 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/employer/**").hasRole("EMPLOYER")
                 .requestMatchers("/api/seeker/**").hasRole("JOB_SEEKER")
+                .requestMatchers(HttpMethod.GET,
+                    "/", "/index.html", "/static/**",
+                    "/*.js", "/*.css", "/*.ico", "/*.json", "/*.png", "/*.svg",
+                    "/login", "/register", "/jobs", "/jobs/**",
+                    "/seeker", "/seeker/**", "/employer", "/employer/**", "/admin", "/admin/**"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
