@@ -3,7 +3,13 @@
 ## Tech Stack
 - **Backend**: Java 17 + Spring Boot 3.2 + Spring Security (JWT) + JPA
 - **Frontend**: React JS (JavaScript)
-- **Database**: MySQL
+- **Database**: MySQL (TiDB Cloud Serverless in production, MySQL-compatible)
+- **Deployment**: Docker multi-stage build, single service on Render (backend serves the built frontend)
+
+## Live Demo
+🔗 https://jobspark-job-portal-61i8.onrender.com
+
+> Hosted on Render's free tier — the app spins down after 15 minutes of inactivity, so the first request after idling may take 30-60 seconds to respond.
 
 ## Unique Feature: Smart Match Score 🎯
 When a job seeker views or applies to a job, they see a **% match score** based on their profile skills vs the job's required skills. This helps seekers prioritize applications and helps employers see the best-fit candidates at a glance.
@@ -15,7 +21,7 @@ When a job seeker views or applies to a job, they see a **% match score** based 
 | **Employer** | Post/edit jobs, view & manage applications |
 | **Job Seeker** | Browse jobs, see match score, apply, track applications |
 
-## Setup
+## Local Development
 
 ### Prerequisites
 - Java 17+
@@ -28,7 +34,6 @@ Create a MySQL database (auto-created on first run):
 ```sql
 CREATE DATABASE job_portal_db;
 ```
-
 Update credentials in `backend/src/main/resources/application.properties`:
 ```properties
 spring.datasource.username=root
@@ -48,6 +53,24 @@ cd job-portal/frontend
 npm start
 ```
 Frontend runs on http://localhost:3000
+
+## Deployment
+
+The app is deployed as a **single Docker service**: a multi-stage build compiles the React frontend, embeds the static output into the Spring Boot jar (`src/main/resources/static`), and runs everything from one Spring Boot process — so the frontend and API share one origin and one URL.
+
+Build stages (see root `Dockerfile`):
+1. **Frontend build** — `npm ci && npm run build`, with `REACT_APP_API_URL=/api` baked in
+2. **Backend build** — Maven packages the jar with the frontend's build output included as static resources
+3. **Runtime** — a slim JRE image runs the final jar
+
+### Required environment variables (production)
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | JDBC URL to the MySQL-compatible database (TiDB Cloud) |
+| `DATABASE_USERNAME` | Database username |
+| `DATABASE_PASSWORD` | Database password |
+| `JWT_SECRET` | Secret key used to sign JWTs |
+| `FRONTEND_URL` | Allowed CORS origin (same as the deployed URL) |
 
 ## Default Admin Account
 ```
